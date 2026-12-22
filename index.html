@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1018">
+  <meta name="description" content="A private, local-first music booking and contract workspace.">
+  <title>ContractFlow — Music contract workspace</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">♪</span><span>contract<span class="brand-soft">flow</span><small>LOCAL WORKSPACE</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav class="nav">
+      <button class="nav-link active" data-page="overview"><span>◫</span> Overview</button>
+      <button class="nav-link" data-page="contracts"><span>▤</span> Contracts <b id="navCount">0</b></button>
+      <button class="nav-link" data-page="timeline"><span>◷</span> Dates & deadlines</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="privacy"><i></i><div><b>Private by design</b><small>Saved on this device</small></div></div>
+      <button class="nav-link" id="dataOpen"><span>⇅</span> Data & backups</button>
+      <button class="nav-link" id="helpOpen"><span>ⓘ</span> Quick guide</button>
+      <small class="side-version">CONTRACTFLOW · v1.0</small>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> <b id="pageName">Overview</b></div><div class="top-right"><span id="today"></span><span class="avatar">CF</span></div></header>
+    <section class="page" id="overviewPage">
+      <div class="hero">
+        <div class="hero-copy"><span class="eyebrow"><i></i> YOUR MUSIC BUSINESS, IN ONE PLACE</span><h1>Make every deal<br><em>sound clear.</em></h1><p>Keep bookings, terms, fees and event dates organised — without sending your contracts to a server.</p><div class="actions"><button class="btn primary" id="newTop">＋ Create contract</button><button class="btn secondary" data-go="contracts">Explore contracts ↗</button></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="record"><span>♪</span></div><div class="paper"><b>BOOKING AGREEMENT</b><i></i><i></i><i></i><strong>₹ 00,000</strong></div><span class="art-tag">DEAL / READY</span></div>
+        <span class="hero-code">CF—001 <b>LOCAL FIRST</b></span>
+      </div>
+      <div class="section-head"><div><span class="eyebrow muted">AT A GLANCE</span><h2>Workspace overview</h2></div><button class="text-link" data-go="contracts">View all contracts ↗</button></div>
+      <div class="stats">
+        <article class="stat"><span>ACTIVE CONTRACTS</span><strong id="activeCount">0</strong><small>Draft, pending & confirmed</small><i class="bar"></i></article>
+        <article class="stat"><span>CONFIRMED BOOKINGS</span><strong id="confirmedCount">0</strong><small>Ready to go</small><i class="bar cyan"></i></article>
+        <article class="stat"><span>FEES TRACKED</span><strong id="feeTotal">₹0</strong><small>Total across all records</small><i class="bar violet"></i></article>
+        <article class="stat"><span>UPCOMING DATES</span><strong id="upcomingCount">0</strong><small>Next 30 days</small><i class="bar amber"></i></article>
+      </div>
+      <div class="dashboard-grid">
+        <section class="panel"><div class="panel-head"><div><span class="eyebrow muted">THE PAPER TRAIL</span><h3>Recent contracts</h3></div><button class="text-link" data-go="contracts">See all ↗</button></div><div id="recentList" class="table-wrap"></div></section>
+        <section class="panel next-panel"><div class="panel-head"><div><span class="eyebrow muted">KEEP IT MOVING</span><h3>Next up</h3></div><span class="tag">UPCOMING</span></div><div id="nextList" class="next-list"></div><p class="tip">One less thing to chase.<small>Record payment milestones and follow-up dates when you create a contract.</small></p></section>
+      </div>
+      <div class="bottom-note"><span>◈</span><p><b>Your data stays local.</b> ContractFlow stores records in this browser. Export a JSON backup regularly to keep a copy.</p><button class="text-link" id="backupLink">Back up data ↗</button></div>
+    </section>
+    <section class="page hidden" id="contractsPage">
+      <div class="page-title"><div><span class="eyebrow muted">YOUR DOCUMENT REGISTER</span><h1>Contracts</h1><p>Every booking, collaboration and performance agreement — in one tidy place.</p></div><button class="btn primary" id="newContract">＋ New contract</button></div>
+      <div class="toolbar"><input id="search" type="search" placeholder="Search artist, venue, event or ID…"><select id="statusFilter"><option value="all">All statuses</option><option>Draft</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select><select id="typeFilter"><option value="all">All types</option><option>Live performance</option><option>DJ set</option><option>Band booking</option><option>Production</option><option>Collaboration</option><option>Other</option></select></div>
+      <div class="panel contracts-panel"><div class="panel-head"><div><span class="eyebrow muted">REGISTER</span><h3>All agreements <small id="resultCount">0 records</small></h3></div><button class="text-link" id="csvQuick">Export CSV ↓</button></div><div id="contractList" class="table-wrap"></div></div>
+    </section>
+    <section class="page hidden" id="timelinePage">
+      <div class="page-title"><div><span class="eyebrow muted">DATES THAT MATTER</span><h1>Dates & deadlines</h1><p>Upcoming performances, payment milestones and follow-ups.</p></div><button class="btn primary" id="timelineNew">＋ Add contract</button></div>
+      <div class="panel"><div class="panel-head"><h3>Upcoming timeline</h3><span class="tag">NEXT 90 DAYS</span></div><div id="timelineList" class="timeline"></div></div>
+    </section>
+    <footer>CONTRACTFLOW <span>·</span> Built for the people behind the music. <small>NO CLOUD. NO ACCOUNT. JUST YOUR WORK.</small></footer>
+  </main>
+</div>
+
+<div class="overlay hidden" id="formOverlay"><section class="modal wide"><div class="modal-head"><div><span class="eyebrow muted">CONTRACT BUILDER</span><h2 id="formTitle">Create a contract</h2><p>Capture the essentials. Print or export a clean draft for review later.</p></div><button class="icon-btn" data-close="formOverlay">×</button></div>
+<form id="contractForm"><input type="hidden" id="recordId"><div class="form-grid">
+<label>Artist / act name *<input id="artist" required maxlength="100" placeholder="e.g. The Midnight Echoes"></label>
+<label>Promoter / client *<input id="promoter" required maxlength="100" placeholder="e.g. Aftermath Collective"></label>
+<label>Event / project name *<input id="eventName" required maxlength="120" placeholder="e.g. New Year's Eve Live"></label>
+<label>Contract type<select id="type"><option>Live performance</option><option>DJ set</option><option>Band booking</option><option>Production</option><option>Collaboration</option><option>Other</option></select></label>
+<label>Event date *<input id="eventDate" type="date" required></label>
+<label>Venue<input id="venue" maxlength="140" placeholder="Venue and city"></label>
+<label>Performance time<input id="performanceTime" placeholder="e.g. 9:30 PM – 10:30 PM"></label>
+<label>Set duration<input id="duration" placeholder="e.g. 60 minutes"></label>
+<label>Fee (INR) *<input id="fee" type="number" min="0" step="0.01" required placeholder="50000"></label>
+<label>Advance / deposit (INR)<input id="advance" type="number" min="0" step="0.01" value="0"></label>
+<label>Payment due date<input id="paymentDate" type="date"></label>
+<label>Status<select id="status"><option>Draft</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select></label>
+<label class="full">Technical / hospitality requirements<textarea id="requirements" rows="2" placeholder="Sound, lighting, backline, green room, hospitality…"></textarea></label>
+<label class="full">Special terms / notes<textarea id="terms" rows="3" placeholder="Cancellation terms, set timings, deliverables, payment milestones…"></textarea></label>
+</div><div class="modal-foot"><span>* Required fields</span><div><button type="button" class="btn secondary" data-close="formOverlay">Cancel</button><button class="btn primary" type="submit">Save contract</button></div></div></form></section></div>
+
+<div class="overlay hidden" id="detailOverlay"><section class="modal"><div class="modal-head"><div><span class="eyebrow muted">CONTRACT RECORD</span><h2 id="detailTitle">Contract details</h2><p id="detailMeta"></p></div><button class="icon-btn" data-close="detailOverlay">×</button></div><div id="detailBody"></div><div class="modal-foot"><button class="btn danger" id="deleteRecord">Delete</button><div><button class="btn secondary" id="printRecord">Print / PDF</button><button class="btn primary" id="editRecord">Edit</button></div></div></section></div>
+
+<div class="overlay hidden" id="dataOverlay"><section class="modal"><div class="modal-head"><div><span class="eyebrow muted">YOUR FILES, YOUR CONTROL</span><h2>Data & backups</h2><p>Import or export portable files. Nothing leaves this browser unless you choose to export it.</p></div><button class="icon-btn" data-close="dataOverlay">×</button></div>
+<div class="data-actions"><button id="exportJson" class="data-action"><b>Export JSON backup</b><small>All records and activity metadata.</small></button><button id="exportCsv" class="data-action"><b>Export contracts CSV</b><small>Spreadsheet-friendly contract register.</small></button><label class="data-action"><b>Import JSON backup</b><small>Restore or merge records.</small><input id="importJson" type="file" accept=".json,application/json"></label><label class="data-action"><b>Import contracts CSV</b><small>Add records from a CSV export.</small><input id="importCsv" type="file" accept=".csv,text/csv"></label></div><p class="storage" id="storageInfo">0 contracts stored locally on this device.</p><div class="modal-foot"><button class="text-link danger-text" id="resetData">Reset workspace data</button><button class="btn secondary" data-close="dataOverlay">Done</button></div></section></div>
+
+<div class="overlay hidden" id="helpOverlay"><section class="modal"><div class="modal-head"><div><span class="eyebrow muted">START HERE</span><h2>Quick guide</h2><p>A simple local-first workflow for music and event contracts.</p></div><button class="icon-btn" data-close="helpOverlay">×</button></div><div class="guide"><p><b>01 · Create a record</b><br>Add the act, promoter, event date, fee and payment milestones.</p><p><b>02 · Track the status</b><br>Move from Draft to Pending, Confirmed and Completed as the deal progresses.</p><p><b>03 · Generate a paper trail</b><br>Open a contract and use Print / PDF to create a review-ready draft.</p><p><b>04 · Keep a backup</b><br>Export JSON for a complete backup or CSV for spreadsheet workflows.</p></div><div class="notice">ContractFlow is an administrative organiser and draft generator, not legal advice or an e-signature service. Review terms with a qualified professional before signing. Records are stored in this browser and can be cleared by browser settings.</div><div class="modal-foot"><span></span><button class="btn primary" data-close="helpOverlay">Got it</button></div></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
